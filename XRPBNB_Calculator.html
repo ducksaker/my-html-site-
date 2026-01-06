@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XRPBNB Calculator</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: #e0e0e0;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  padding: 20px 0;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.header h1 {
+  font-size: 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.header .subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 16px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.save-btn {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.save-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.save-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+  
+  .header h1 {
+    font-size: 24px;
+  }
+  
+  .header-buttons {
+    width: 100%;
+  }
+  
+  .save-btn {
+    flex: 1;
+    padding: 10px 16px;
+  }
+}
+
+.card {
+  background: #1a1a2e;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #2a2a4e;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .card-title {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .price-grid {
+    gap: 12px;
+  }
+}
+
+.price-item {
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #2a2a4e;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.price-item:hover {
+  border-color: #667eea;
+}
+
+@media (max-width: 768px) {
+  .price-item {
+    padding: 16px;
+  }
+}
+
+.price-label {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.price-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #667eea;
+  text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+@media (max-width: 768px) {
+  .price-value {
+    font-size: 24px;
+  }
+}
+
+.ratio-display {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(102, 126, 234, 0.4);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .ratio-display {
+    padding: 20px;
+  }
+}
+
+.ratio-label {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.ratio-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+@media (max-width: 768px) {
+  .ratio-value {
+    font-size: 32px;
+  }
+}
+
+.countdown {
+  text-align: center;
+  padding: 14px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 10px;
+  font-size: 14px;
+  color: #888;
+}
+
+.countdown b {
+  color: #667eea;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .countdown {
+    padding: 12px;
+    font-size: 13px;
+  }
+  
+  .countdown b {
+    font-size: 16px;
+  }
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.quick-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .quick-buttons {
+    gap: 8px;
+  }
+}
+
+.quick-btn {
+  background: #0f0f1e;
+  border: 2px solid #667eea;
+  color: #667eea;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.quick-btn:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.quick-btn:active {
+  transform: scale(0.95);
+}
+
+.quick-btn.active {
+  background: #667eea;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .quick-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+.input-field {
+  width: 100%;
+  padding: 16px;
+  background: #0f0f1e;
+  color: #fff;
+  border: 2px solid #2a2a4e;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  transition: border-color 0.3s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-field:hover {
+  border-color: #3a3a5e;
+}
+
+@media (max-width: 768px) {
+  .input-field {
+    padding: 14px;
+    font-size: 18px;
+  }
+}
+
+.pnl-result {
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  padding: 32px;
+  border-radius: 12px;
+  border: 2px solid #2a2a4e;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .pnl-result {
+    padding: 24px;
+  }
+}
+
+.pnl-label {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.pnl-value {
+  font-size: 48px;
+  font-weight: 900;
+  text-shadow: 0 0 30px currentColor;
+  transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+  .pnl-value {
+    font-size: 36px;
+  }
+}
+
+.pnl-positive {
+  color: #10b981;
+}
+
+.pnl-negative {
+  color: #ef4444;
+}
+
+.pnl-neutral {
+  color: #888;
+}
+
+.loading {
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.status-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  border: 1px solid #2a2a4e;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .status-bar {
+    gap: 12px;
+    padding: 12px;
+    font-size: 11px;
+  }
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+input, select, textarea {
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>XRPBNB Calculator</h1>
+    <div class="subtitle">Calculate your XRP/BNB trading profit and loss</div>
+    <div class="header-buttons">
+      <button class="save-btn" onclick="saveData()">Save</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Current Prices</div>
+
+    <div class="price-grid">
+      <div class="price-item">
+        <div class="price-label">XRP Price</div>
+        <div class="price-value loading" id="xrpPrice">-</div>
+      </div>
+      <div class="price-item">
+        <div class="price-label">BNB Price</div>
+        <div class="price-value loading" id="bnbPrice">-</div>
+      </div>
+    </div>
+
+    <div class="ratio-display">
+      <div class="ratio-label">XRPBNB Ratio</div>
+      <div class="ratio-value loading" id="currentRatio">-</div>
+    </div>
+
+    <div class="countdown">
+      Next update in <b><span id="counter">15</span>s</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Trading Calculator</div>
+
+    <div class="input-group">
+      <label class="input-label">So luong XRP</label>
+      <div class="quick-buttons">
+        <button class="quick-btn" onclick="setAmount(4000)">4000</button>
+        <button class="quick-btn" onclick="setAmount(8000)">8000</button>
+        <button class="quick-btn" onclick="setAmount(12000)">12000</button>
+        <button class="quick-btn" onclick="setAmount(24000)">24000</button>
+      </div>
+      <input class="input-field" id="xrpAmount" type="number" placeholder="Nhap so luong XRP" inputmode="numeric" min="0" oninput="calculatePNL(); autoSave()">
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">XRPBNB Entry (Gia vao)</label>
+      <input class="input-field" id="entryPrice" type="number" step="0.000001" placeholder="Gia vao" inputmode="decimal" oninput="calculatePNL(); autoSave()">
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">XRPBNB Take Profit (Gia chot loi)</label>
+      <input class="input-field" id="tpPrice" type="number" step="0.000001" placeholder="Gia take profit" inputmode="decimal" oninput="calculatePNL()">
+    </div>
+
+    <div class="pnl-result">
+      <div class="pnl-label">Profit and Loss (PNL)</div>
+      <div class="pnl-value pnl-neutral" id="pnlValue">0.0000 BNB</div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-item">
+      <span class="status-dot"></span>
+      <span>Live Data</span>
+    </div>
+    <div class="status-item">
+      <span>API: Binance</span>
+    </div>
+    <div class="status-item">
+      <span>Auto-refresh: 15s</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const INTERVAL = 15;
+let counter = INTERVAL;
+let currentRatio = 0;
+
+async function fetchPrices() {
+  console.log('Fetching prices...');
+  
+  try {
+    const res = await fetch("https://api.binance.com/api/v3/ticker/price");
+    
+    if (!res.ok) {
+      throw new Error('Binance API failed');
+    }
+    
+    const data = await res.json();
+    const xrpData = data.find(i => i.symbol === "XRPUSDT");
+    const bnbData = data.find(i => i.symbol === "BNBUSDT");
+    const xrpbnbData = data.find(i => i.symbol === "XRPBNB");
+    
+    if (!xrpData || !bnbData || !xrpbnbData) {
+      throw new Error('Missing data');
+    }
+    
+    const xrpPrice = parseFloat(xrpData.price);
+    const bnbPrice = parseFloat(bnbData.price);
+    currentRatio = parseFloat(xrpbnbData.price);
+    
+    document.getElementById('xrpPrice').classList.remove('loading');
+    document.getElementById('bnbPrice').classList.remove('loading');
+    document.getElementById('currentRatio').classList.remove('loading');
+    
+    document.getElementById('xrpPrice').textContent = '$' + xrpPrice.toFixed(4);
+    document.getElementById('bnbPrice').textContent = '$' + bnbPrice.toFixed(2);
+    document.getElementById('currentRatio').textContent = currentRatio.toFixed(6);
+    
+    const entryInput = document.getElementById('entryPrice');
+    const tpInput = document.getElementById('tpPrice');
+    
+    if (!entryInput.value) {
+      entryInput.value = currentRatio.toFixed(6);
+    }
+    if (!tpInput.value) {
+      tpInput.value = currentRatio.toFixed(6);
+    }
+    
+    calculatePNL();
+    console.log('Prices updated successfully');
+    
+  } catch (error) {
+    console.error('Error:', error);
+    document.getElementById('xrpPrice').textContent = 'Error';
+    document.getElementById('bnbPrice').textContent = 'Error';
+    document.getElementById('currentRatio').textContent = 'Error';
+  }
+}
+
+function setAmount(amount) {
+  document.getElementById('xrpAmount').value = amount;
+  
+  const buttons = document.querySelectorAll('.quick-btn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  calculatePNL();
+}
+
+function calculatePNL() {
+  const xrpAmount = parseFloat(document.getElementById('xrpAmount').value) || 0;
+  const entryPrice = parseFloat(document.getElementById('entryPrice').value) || 0;
+  const tpPrice = parseFloat(document.getElementById('tpPrice').value) || 0;
+  
+  const pnl = xrpAmount * (entryPrice - tpPrice);
+  
+  const pnlElement = document.getElementById('pnlValue');
+  pnlElement.textContent = pnl.toFixed(4) + ' BNB';
+  
+  if (pnl > 0) {
+    pnlElement.className = 'pnl-value pnl-positive';
+  } else if (pnl < 0) {
+    pnlElement.className = 'pnl-value pnl-negative';
+  } else {
+    pnlElement.className = 'pnl-value pnl-neutral';
+  }
+}
+
+function autoSave() {
+  const xrpAmount = document.getElementById('xrpAmount').value || '';
+  const entryPrice = document.getElementById('entryPrice').value || '';
+  
+  localStorage.setItem('XRP_AMOUNT', xrpAmount);
+  localStorage.setItem('XRPBNB_ENTRY', entryPrice);
+  
+  console.log('Auto-saved:', { xrpAmount, entryPrice });
+}
+
+function startApp() {
+  console.log('Starting app...');
+  
+  loadData();
+  
+  fetchPrices();
+  
+  setInterval(() => {
+    counter--;
+    document.getElementById('counter').textContent = counter;
+    
+    if (counter <= 0) {
+      counter = INTERVAL;
+      fetchPrices();
+    }
+  }, 1000);
+}
+
+function loadData() {
+  try {
+    const savedXrpAmount = localStorage.getItem('XRP_AMOUNT');
+    const savedEntry = localStorage.getItem('XRPBNB_ENTRY');
+    
+    if (savedXrpAmount) {
+      document.getElementById('xrpAmount').value = savedXrpAmount;
+      console.log('Auto-loaded XRP_AMOUNT:', savedXrpAmount);
+    }
+    
+    if (savedEntry) {
+      document.getElementById('entryPrice').value = savedEntry;
+      console.log('Auto-loaded XRPBNB_ENTRY:', savedEntry);
+    }
+    
+    if (savedXrpAmount || savedEntry) {
+      calculatePNL();
+      console.log('Successfully auto-loaded saved data');
+    } else {
+      console.log('No saved data found');
+    }
+  } catch (error) {
+    console.error('Error loading data:', error);
+  }
+}
+
+function saveData() {
+  try {
+    const xrpAmount = document.getElementById('xrpAmount').value || '';
+    const entryPrice = document.getElementById('entryPrice').value || '';
+    
+    localStorage.setItem('XRP_AMOUNT', xrpAmount);
+    localStorage.setItem('XRPBNB_ENTRY', entryPrice);
+    
+    const data = 'XRP_AMOUNT=' + xrpAmount + '\nXRPBNB_ENTRY=' + entryPrice;
+    
+    const blob = new Blob([data], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'XRPBNB.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    alert('Da luu du lieu va tai file XRPBNB.txt thanh cong!');
+    console.log('Saved data:', { xrpAmount, entryPrice });
+  } catch (error) {
+    console.error('Error saving data:', error);
+    alert('Loi khi luu du lieu!');
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startApp);
+} else {
+  startApp();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    fetchPrices();
+    counter = INTERVAL;
+  }
+});
+</script>
+
+</body>
+</html>
